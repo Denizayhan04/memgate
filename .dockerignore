@@ -1,0 +1,5 @@
+bin/
+.git/
+*.md
+!config/
+.DS_Store

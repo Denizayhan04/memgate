@@ -1,0 +1,27 @@
+# Memgate access policy.
+# Rule: if nothing matches, default DENY. Anything not explicitly allowed is closed.
+#
+# conflict_strategy is enforced when an active record already exists for an
+# entity: last-write-wins/versioned supersede the old record; require-review
+# parks the new write as pending_review and keeps the existing active record.
+
+namespaces:
+  customer-data:
+    conflict_strategy: versioned        # old record 'superseded', new 'active'; history queryable
+  tech-context:
+    conflict_strategy: last-write-wins  # new record overwrites old
+  billing:
+    conflict_strategy: require-review   # write becomes 'pending_review' until a human approves
+
+roles:
+  support:
+    customer-data: [read, write]
+    tech-context:  [read]
+  engineer:
+    tech-context:  [read, write]
+    customer-data: [read]
+  finance-bot:
+    billing:       [read, write]
+    customer-data: [read]
+  auditor:
+    "*":           [read]
