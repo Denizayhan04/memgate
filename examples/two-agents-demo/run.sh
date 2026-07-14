@@ -12,8 +12,8 @@ docker compose up --build -d
 
 echo ">> Waiting for the MCP endpoint on :8088..."
 for _ in $(seq 1 30); do
-  if curl -sf -o /dev/null "http://localhost:8088/mcp" -X POST \
-      -H 'Content-Type: application/json' -d '{}' 2>/dev/null; then
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 2 "http://localhost:8088/mcp" || true)"
+  if [ -n "$code" ] && [ "$code" != "000" ]; then
     break
   fi
   sleep 1
