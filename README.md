@@ -25,8 +25,7 @@ It speaks [MCP](https://modelcontextprotocol.io), so agents connect with one con
   [![asciicast](https://asciinema.org/a/XXXXXX.svg)](https://asciinema.org/a/XXXXXX)
 -->
 
-_A 30-second walkthrough — two agents sharing one memory pool, one blocked by policy — goes here._
-
+[![asciicast](https://asciinema.org/a/gV89C4wOep9phIfV.svg)](https://asciinema.org/a/gV89C4wOep9phIfV)
 ---
 
 ## The problem
