@@ -1,0 +1,6 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "memgate",
+  "description": "Access control, conflict resolution, and audit for shared agent memory.",
+  "maintainers": ["Denizayhan04"]
+}
