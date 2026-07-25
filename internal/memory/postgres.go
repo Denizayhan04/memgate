@@ -44,6 +44,20 @@ func NewPostgres(ctx context.Context, dsn string) (*Postgres, error) {
 	return &Postgres{pool: pool}, nil
 }
 
+// NewPostgresLazy builds a connection pool without an eager ping, so the
+// caller can keep running (e.g. to answer MCP tool discovery / introspection)
+// even if Postgres isn't reachable yet. pgxpool establishes connections
+// on demand, so this call itself cannot fail due to the DB being down —
+// only a malformed dsn returns an error. Queries against the returned Store
+// will fail until the database becomes reachable.
+func NewPostgresLazy(dsn string) (*Postgres, error) {
+	pool, err := pgxpool.New(context.Background(), dsn)
+	if err != nil {
+		return nil, fmt.Errorf("configure postgres pool: %w", err)
+	}
+	return &Postgres{pool: pool}, nil
+}
+
 // Pool exposes the underlying connection pool for control-plane packages
 // (e.g. audit) that share the same database.
 func (p *Postgres) Pool() *pgxpool.Pool { return p.pool }

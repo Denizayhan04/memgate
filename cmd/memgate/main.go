@@ -124,7 +124,15 @@ func runServe(_ []string) error {
 	}
 	store, err := memory.NewPostgres(ctx, dsn)
 	if err != nil {
-		return err
+		// Don't take down the whole server if Postgres isn't reachable yet.
+		// The HTTP server still starts and answers MCP tool discovery
+		// (tools/list); individual tool calls will surface a connection
+		// error once they touch the database.
+		fmt.Fprintf(os.Stderr, "warning: postgres not reachable yet, serving in degraded mode: %v\n", err)
+		store, err = memory.NewPostgresLazy(dsn)
+		if err != nil {
+			return err
+		}
 	}
 	defer store.Close()
 
